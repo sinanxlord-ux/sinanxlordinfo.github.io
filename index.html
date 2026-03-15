@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalbimizin İklimi 🤍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c3f 0%, #315d5f 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .islamic-pattern {
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .islamic-pattern::before {
+            content: "🤍";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 150px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+            color: #1e3c3f;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #1e3c3f;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 span {
+            color: #d4af37;
+            font-size: 1.2em;
+        }
+        
+        .arabic-pattern {
+            font-size: 2em;
+            color: #d4af37;
+            margin: 10px 0;
+            font-family: 'Traditional Arabic', serif;
+        }
+        
+        .content-box {
+            background: rgba(30, 60, 63, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 5px solid #d4af37;
+            border-right: 5px solid #d4af37;
+        }
+        
+        .ayah {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .arabic {
+            font-size: 2.2em;
+            font-family: 'Traditional Arabic', 'Scheherazade', serif;
+            color: #1e3c3f;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            direction: rtl;
+        }
+        
+        .meaning {
+            font-size: 1.2em;
+            color: #2c3e50;
+            font-style: italic;
+            border-top: 2px solid #d4af37;
+            border-bottom: 2px solid #d4af37;
+            padding: 15px 0;
+            margin-top: 15px;
+        }
+        
+        .hadith {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .hadith-text {
+            font-size: 1.3em;
+            color: #1e3c3f;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .hadith-source {
+            color: #d4af37;
+            font-weight: 600;
+            text-align: right;
+            font-size: 1.1em;
+        }
+        
+        .telegram-card {
+            background: linear-gradient(135deg, #0088cc, #00a4e4);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 136, 204, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .telegram-card::before {
+            content: "📱";
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-size: 100px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+        
+        .telegram-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .telegram-card h2 {
+            color: white;
+            font-size: 2em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .telegram-card p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2em;
+            margin-bottom: 25px;
+        }
+        
+        .channel-link {
+            display: inline-block;
+            background: white;
+            color: #0088cc;
+            text-decoration: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.4em;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin: 10px 0;
+            word-break: break-all;
+        }
+        
+        .channel-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .channel-link small {
+            display: block;
+            font-size: 0.7em;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .join-button {
+            display: inline-block;
+            background: #ffd700;
+            color: #1e3c3f;
+            text-decoration: none;
+            padding: 15px 50px;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .join-button:hover {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9em;
+        }
+        
+        .footer a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+        
+        .counter {
+            background: #1e3c3f;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .islamic-pattern {
+                padding: 20px;
+            }
+            
+            .arabic {
+                font-size: 1.5em;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="islamic-pattern">
+            <!-- Başlık -->
+            <div class="header">
+                <div class="arabic-pattern">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                <h1>🤍 <span>KALBİMİZİN İKLİMİ</span> 🤍</h1>
+                <p>İman dolu bir dünyaya hoş geldiniz</p>
+            </div>
+            
+            <!-- Ayet Bölümü -->
+            <div class="content-box">
+                <div class="ayah">
+                    <div class="arabic">إِنَّمَا الْمُؤْمِنُونَ الَّذِينَ إِذَا ذُكِرَ اللَّهُ وَجِلَتْ قُلُوبُهُمْ</div>
+                    <div class="meaning">
+                        "Müminler o kimselerdir ki, Allah anıldığı zaman kalpleri ürperir."<br>
+                        <strong style="color: #1e3c3f;">(Enfal Suresi, 2. Ayet)</strong>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hadis Bölümü -->
+            <div class="hadith">
+                <div class="hadith-text">
+                    "Sizin en hayırlınız, Kur'an'ı öğrenen ve öğretendir."
+                </div>
+                <div class="hadith-source">
+                    - Hz. Muhammed (s.a.v) [Buhari]
+                </div>
+            </div>
+            
+            <!-- İkinci Ayet -->
+            <div class="content-box">
+                <div class="arabic">الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
+                <div class="meaning">
+                    "Onlar, inananlar ve kalpleri Allah'ın zikriyle huzur bulanlardır. Biliniz ki kalpler yalnızca Allah'ı anmakla huzur bulur."<br>
+                    <strong style="color: #1e3c3f;">(Rad Suresi, 28. Ayet)</strong>
+                </div>
+            </div>
+            
+            <!-- Telegram Kanalı -->
+            <div class="telegram-card">
+                <span class="telegram-icon">📲</span>
+                <h2>TELEGRAM KANALIMIZ</h2>
+                <p>Her gün yeni bir ayet, hadis ve islami bilgiler için katılın</p>
+                
+                <!-- Kanal Linki (Tıklanabilir) -->
+                <a href="https://t.me/kalbinsesi1" class="channel-link" target="_blank">
+                    🔗 t.me/kalbinsesi1
+                    <small>👉 Kanalımıza katılmak için tıklayın</small>
+                </a>
+                
+                <!-- Katılma Butonu -->
+                <a href="https://t.me/kalbinsesi1" target="_blank" class="join-button">
+                    📱 KANALA KATIL
+                </a>
+                
+                <!-- Kopyalanabilir Link -->
+                <div class="counter" onclick="copyLink()" style="cursor: pointer;">
+                    📋 Linki kopyala: t.me/kalbinsesi1
+                </div>
+            </div>
+            
+            <!-- Zikir Sayacı -->
+            <div style="text-align: center; margin: 20px 0;">
+                <div style="background: #1e3c3f; color: white; padding: 15px; border-radius: 50px; display: inline-block;">
+                    🤲 "Her kim bu kanala katılır ve bir hayra vesile olursa..."
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer">
+                <p>📖 Allah'a emanet olun • Her gün yeni paylaşımlar</p>
+                <p>📱 Telegram: <a href="https://t.me/kalbinsesi1" target="_blank">@kalbinsesi1</a></p>
+                <p style="margin-top: 10px;">🤍 2026 • Kalbimizin İklimi</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Link kopyalama fonksiyonu
+        function copyLink() {
+            navigator.clipboard.writeText("https://t.me/kalbinsesi1");
+            alert("🔗 Kanal linki kopyalandı! Paylaşabilirsiniz.");
+        }
+        
+        // Sayfa görüntülenme sayacı (isteğe bağlı)
+        if(localStorage.getItem('visitCount')) {
+            let count = parseInt(localStorage.getItem('visitCount')) + 1;
+            localStorage.setItem('visitCount', count);
+        } else {
+            localStorage.setItem('visitCount', 1);
+        }
+    </script>
+</body>
+</html>
